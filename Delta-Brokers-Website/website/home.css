@@ -1,0 +1,55 @@
+.flight{position:absolute;left:0;top:2%;width:32%;overflow:visible}
+.birds{display:none}
+#airpath{opacity:.75}
+.feature{padding:4.5vw 4vw 4.5vw 6vw;grid-template-columns:43% 57%;margin:4vw 4%;background:radial-gradient(ellipse at 73% 44%,#53382a,#261e19 54%,#211b18)}
+.feature .model{background:none;position:relative;width:100%}
+.model canvas,.model .tools{display:none}
+.model.ready img{display:none}
+.model.ready canvas{display:block;width:100%;height:auto;aspect-ratio:1/.78;touch-action:pan-y;cursor:grab;filter:drop-shadow(0 24px 13px #08030170)}
+.model canvas:active{cursor:grabbing}
+.model.ready .tools{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;position:relative}
+.tools button{font-size:15px;border:1px solid #ffe5cd77;border-radius:50px;padding:0 20px;height:44px;transition:background .25s}
+.tools button:hover{background:#ffffff24}
+.tools button:not(#roof){width:44px;font-size:23px;padding:0}
+#roof{min-width:126px}
+.picks{text-align:center;padding:7vw 5%;border-top:1px solid #59423036}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw;text-align:left;margin:50px auto 28px;max-width:1700px}
+.pick{border-bottom:1px solid #4d372744;padding-bottom:20px;transition:transform .45s}
+.pick:hover{transform:translateY(-7px)}
+.print{aspect-ratio:2.2;overflow:hidden;mix-blend-mode:multiply;margin-bottom:26px}
+.etch{height:100%;background:url(previews.webp) center top/auto 304%;transition:transform .7s}
+.art1{background-position:50% 52%}.art2{background-position:50% 100%;background-size:auto 319%}
+.pick:hover .etch{transform:scale(1.07)}
+.ask{display:flex;justify-content:space-between;align-items:center;color:#534943;font-size:15px}
+.ask b{font:23px Georgia;color:var(--ink)}
+.pick h3{font-size:clamp(28px,2.38vw,45px);margin:10px 0 24px}
+.picks p{font-size:14px;max-width:none}
+.picks>.btn,.steps .btn{width:fit-content;margin:auto}
+.journey{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:5vw 9% 9vw;align-items:start}
+.guide{position:sticky;top:8vh}
+.guide .tag{justify-content:start}
+.guide .tag:after{display:none}
+.papers{position:relative;width:min(29vw,42vh,400px);aspect-ratio:1.15;margin:46px 0 0 6%;perspective:1100px;transform-style:preserve-3d}
+.sheet{position:absolute;inset:0;background:#fffdf8;box-shadow:0 8px 24px #3f241117;border:1px solid #dfd6ca;padding:8%;font-size:clamp(12px,1.1vw,18px);transition:transform .8s cubic-bezier(.21,.78,.24,1),opacity .6s;transform:rotate(-5deg) translateZ(-18px)}
+.sheet:nth-child(even){transform:rotate(6deg) translateZ(-30px);background:#f3e8d4}
+.sheet.front{transform:rotate(-1deg) translateZ(1px);z-index:3;background:#fffdf8}
+.sheet.past{transform:translate(-46%,3%) rotateY(-68deg) rotateZ(-16deg);opacity:0}
+.letterhead{display:flex;justify-content:space-between;align-items:center;font:bold 1.16em Georgia;color:#203256;border-bottom:1px solid #baa58c;padding-bottom:5%}
+.letterhead span{font:600 .66em Arial;color:var(--red);text-transform:uppercase;letter-spacing:.12em}
+.item{padding:1.8% 0;color:#554b42}
+.item:before{content:'✓';color:var(--red);margin-right:12px}
+.sheet h3{font-size:2em;margin:6% 0 3%}
+.sheet svg{width:48%;margin:3% 0 0 44%;stroke-dasharray:1;stroke-dashoffset:1}
+.front svg{stroke-dashoffset:0;transition:stroke-dashoffset 1s .42s}
+.steps{padding-top:6vw}
+.phase{position:relative;padding:0 0 clamp(60px,9vw,170px) 38px;border-left:1px solid #bfa996}
+.phase:before{content:'';position:absolute;left:-7px;top:10px;width:11px;height:11px;border:1px solid #ad9683;border-radius:100%;background:var(--paper);transition:.45s}
+.phase.current:before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px #bc33201a}
+.phase h3{margin:0 0 15px;font-size:clamp(34px,3.2vw,66px);transition:color .45s}
+.current h3{color:var(--red)}.phase p{margin:0;text-wrap:pretty}
+.phase:last-of-type{padding-bottom:32px;border:0}
+.steps .btn{margin-left:38px}
+@media(max-width:900px){.feature{grid-template-columns:1fr;padding:42px 7%}.model.ready .tools{margin-top:0}.journey{padding-inline:6%}.papers{width:33vw}.sheet{font-size:1.35vw}.shelf{grid-template-columns:1fr;max-width:520px;gap:45px}.pick h3{font-size:34px}.picks{padding:62px 7%}.intro h1{letter-spacing:-.052em}}
+@media(max-width:700px),(max-height:580px){.journey{display:block;padding:60px 8%}.guide{position:static}.papers{display:none}.phase{padding:0 0 48px 24px}.steps .btn{margin-left:24px}.phase h3{font-size:31px}}
+@media(max-width:600px){.flight{width:48%;top:0}.feature{margin-block:26px}.feature .model{width:112%;margin-left:-6%}.tools button{padding-inline:12px}.feature .tabs button{padding:10px 11px}.feature .tabs{gap:4px}}
+@media(prefers-reduced-motion:reduce){.sheet,.front svg,.etch,.phase h3{transition:none!important}}
